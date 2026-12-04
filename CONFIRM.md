@@ -3,7 +3,7 @@
 This is the pre-filing version: nothing technical about how Scriber O works, and no "patent pending", until the patent is filed (brand strategy, Part 5). On filing day the site adds the category section ("CPU. GPU. PPU.") and the patent line.
 
 ## Words on the page
-1. Headline: "Body whispers. Listen inside. Stay ahead." (his decision, 14 Oct). Marta's one-pager says "Body whispers. You listen inside." Which one for the site?
+1. Headline: "Body whispers. Listen inside. Stay ahead." was retracted (14 Oct 20:56, and 17 Oct: "what kind of feeling is stay ahead? It's stupid"). Candidates from his newer words: "Body whispers. Now you can listen inside." (18 Oct), the one-pager's "Your body knows first. Now you do too." (21 Oct), the slogan "Listen inside." Which one for the site? (The preview's index.html still shows the retracted line until he picks.)
 2. "For 80 years, we adapted to computers. Now computers adapt to us." (open headline choice in the brand strategy)
 3. Founder line: "He built Studyum from 2018 and raised $2.1 million for it." Correct?
 4. Janus Batch: 999 pieces, engraved, $999, one year of platform access, dedicated to his father. Is the price public now?
