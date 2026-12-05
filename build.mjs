@@ -68,7 +68,7 @@ const page = ({ title, description, path, body, jsonld }) => `<!doctype html>
   <main class="post-main">
 ${body}
   </main>
-  <footer><span>Mindscriber &copy; 2026</span><a href="mailto:Igar@mindscriber.com">Igar@mindscriber.com</a><a href="https://motivationmachines.com/">Motivation Machines</a><a href="/privacy/">Privacy</a></footer>
+  <footer><span>Mindscriber &copy; 2026</span><a href="mailto:x@mindscriber.com">x@mindscriber.com</a><a href="https://motivationmachines.com/">Motivation Machines</a><a href="/privacy/">Privacy</a></footer>
 </body>
 </html>
 `;

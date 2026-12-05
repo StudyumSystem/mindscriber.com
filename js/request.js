@@ -2,7 +2,7 @@
 // Until it is set, sending opens a prefilled email to Igar, so no request is lost.
 (() => {
   const ENDPOINT = "";
-  const TO = "Igar@mindscriber.com";
+  const TO = "x@mindscriber.com";
   const dialog = document.getElementById("request");
   const form = document.getElementById("request-form");
   const note = document.getElementById("request-note");

@@ -1,7 +1,7 @@
 // The waitlist form. ENDPOINT is where entries are posted (a form service Igar signs up for).
 // Until it is set, the form opens a prefilled email to Igar instead, so nobody is lost.
 const ENDPOINT = "";
-const TO = "Igar@mindscriber.com";
+const TO = "x@mindscriber.com";
 
 const form = document.getElementById("waitlist-form");
 const note = document.getElementById("form-note");
