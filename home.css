@@ -229,7 +229,9 @@ h1 .br-m { display: none; }
   .copy { bottom: calc(34px + env(safe-area-inset-bottom)); }
   .text { gap: 0; }
   .eyebrow { margin-bottom: 8px; font-size: 21px; line-height: 26px; }
-  h1 { margin-bottom: 13px; }
+  /* Measured on the letters (baseline to the top of the next capitals, SF Pro on his iPhone, 5 Dec):
+     eyebrow → headline 21 px, headline → subheading 34 px, 34 / 21 = 1.618. */
+  h1 { margin-bottom: 19px; }
   /* Always three lines, the industry word alone on the third, so nothing jumps while it retypes (Igar, 5 Dec). */
   h1 { white-space: nowrap; font-size: min(34px, 9.4vw); line-height: 1.12; }
   h1 .br { display: none; }
