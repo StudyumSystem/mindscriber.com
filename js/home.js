@@ -1,9 +1,12 @@
-// Page load choreography (Igar's spec of 3 Dec 2026). One sequence only:
-// 0 ms everything is there, 400 ms the callout types at 45 ms a letter, its cursor holds 500 ms and fades in 200 ms,
+// Page load choreography (Igar's spec of 3 Dec 2026, changed 5 Dec). One sequence only:
+// the picture, ring and line come up first (once loaded), 400 ms later the callout types at 30 ms a letter
+// (45 ms until 5 Dec), its cursor holds 500 ms and fades in 200 ms,
 // 800 ms of stillness, then the last word of the headline cycles through the industries for as long as the page is open.
 (() => {
   const WORDS = ["enterprise", "defense", "spaceflight", "sport", "robotics", "eldercare", "automotive", "industrial", "simulation"];
+  const LETTER_MS = 30;
   const hero = document.getElementById("hero");
+  const art = hero.querySelector(".art");
   const callout = hero.querySelector(".callout");
   const typed = callout.querySelector(".typed");
   const rest = callout.querySelector(".rest");
@@ -41,6 +44,12 @@
   document.addEventListener("visibilitychange", () => setOnScreen(heroSeen));
 
   async function run() {
+    // The picture first: wait for the body and the ring (at most 4 s), then show them together.
+    const pictures = [...art.querySelectorAll("img")].map((img) =>
+      (img.decode ? img.decode() : Promise.resolve()).catch(() => {}));
+    await Promise.race([Promise.all(pictures), sleep(4000)]);
+    art.classList.add("ready");
+
     // The callout, once.
     await sleep(400);
     calloutCaret.classList.add("on");
@@ -49,7 +58,7 @@
       typed.textContent = full.slice(0, i);
       rest.textContent = full.slice(i);
       if (i < full.length) {
-        const next = start + i * 45;
+        const next = start + i * LETTER_MS;
         await sleep(Math.max(0, next - performance.now()));
       }
     }
