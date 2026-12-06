@@ -3,9 +3,11 @@
 // (45 ms until 5 Dec), its cursor holds 500 ms and fades in 200 ms,
 // 800 ms of stillness, then the last word of the headline cycles through the industries for as long as the page is open.
 (() => {
-  const WORDS = ["enterprise", "defense", "spaceflight", "sport", "robotics", "eldercare", "automotive", "industrial", "simulation"];
-  const LETTER_MS = 30;
   const hero = document.getElementById("hero");
+  // The Spanish page (/es/, 6 Dec 2026) gives its own words in data-words.
+  const WORDS = hero.querySelector(".word")?.dataset.words?.split("|")
+    ?? ["enterprise", "defense", "spaceflight", "sport", "robotics", "eldercare", "automotive", "industrial", "simulation"];
+  const LETTER_MS = 30;
   const art = hero.querySelector(".art");
   const callout = hero.querySelector(".callout");
   const typed = callout.querySelector(".typed");

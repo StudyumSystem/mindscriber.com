@@ -7,6 +7,11 @@
   const form = document.getElementById("request-form");
   const note = document.getElementById("request-note");
   const steps = dialog.querySelectorAll(".modal-step");
+  // Messages in the page's language (Spanish page /es/, 6 Dec 2026).
+  const ES = document.documentElement.lang === "es";
+  const T = ES
+    ? { email: "Introduce un correo de trabajo válido.", fill: "Completa todos los campos.", sending: "Enviando…", fail: `Algo salió mal. Escríbenos a ${TO}.`, subject: "Acceso empresarial: ", labels: ["Nombre completo", "Empresa", "Correo de trabajo", "Cargo"] }
+    : { email: "Please enter a valid work email.", fill: "Please fill in all fields.", sending: "Sending…", fail: `Something went wrong. Please email ${TO}.`, subject: "Enterprise access: ", labels: ["Full name", "Company", "Work email", "Role"] };
   const show = (name) => steps.forEach((s) => { s.hidden = s.dataset.step !== name; });
 
   const open = (e) => {
@@ -27,16 +32,17 @@
     const data = Object.fromEntries(new FormData(form));
     if (data.website) return; // a bot filled the hidden field
     const missing = [...form.querySelectorAll("[required]")].find((f) => !f.value.trim() || !f.checkValidity());
-    if (missing) { note.textContent = missing.name === "email" && missing.value ? "Please enter a valid work email." : "Please fill in all fields."; missing.focus(); return; }
+    if (missing) { note.textContent = missing.name === "email" && missing.value ? T.email : T.fill; missing.focus(); return; }
     delete data.website;
     if (!ENDPOINT) {
-      const body = `Full name: ${data.name}\nCompany: ${data.company}\nWork email: ${data.email}\nRole: ${data.role}`;
-      location.href = `mailto:${TO}?subject=${encodeURIComponent("Enterprise access: " + data.company)}&body=${encodeURIComponent(body)}`;
+      const [l1, l2, l3, l4] = T.labels;
+      const body = `${l1}: ${data.name}\n${l2}: ${data.company}\n${l3}: ${data.email}\n${l4}: ${data.role}`;
+      location.href = `mailto:${TO}?subject=${encodeURIComponent(T.subject + data.company)}&body=${encodeURIComponent(body)}`;
       form.reset();
       show("thanks");
       return;
     }
-    note.textContent = "Sending…";
+    note.textContent = T.sending;
     try {
       if (ENDPOINT.includes("script.google.com")) {
         // Marta's Google Sheet script (3 Dec): saves a row and emails Igar. Plain text, so the browser sends it without a preflight.
@@ -50,7 +56,7 @@
       form.reset();
       show("thanks");
     } catch {
-      note.textContent = `Something went wrong. Please email ${TO}.`;
+      note.textContent = T.fail;
     }
   });
 })();

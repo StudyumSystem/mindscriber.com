@@ -6,6 +6,11 @@
   <title>Scriber O · Mindscriber</title>
   <meta name="description" content="Scriber O. The physiological compute layer for enterprise AI. A chest ring worn at the upper sternum. It decodes the individual's state and hands it to AI, live.">
   <link rel="canonical" href="https://mindscriber.com/">
+  <link rel="alternate" hreflang="en" href="https://mindscriber.com/">
+  <link rel="alternate" hreflang="es" href="https://mindscriber.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://mindscriber.com/">
+  <!-- Phones set to Spanish open the Spanish page by themselves, unless the visitor chose English in the footer (Igar, 6 Dec 2026). -->
+  <script>try{if(!localStorage.getItem("ms-lang")&&/^es\b/i.test(navigator.language||""))location.replace("/es/"+location.hash)}catch(e){}</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mindscriber">
   <meta property="og:title" content="Scriber O · Mindscriber">
@@ -19,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css?v=20261205b">
+  <link rel="stylesheet" href="home.css?v=20261206a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -76,7 +81,7 @@ state not signal</span></p>
 
   <!-- Footer on Apple's model, on black (Igar, 5 Dec 2026): copyright, then the legal links. Cookies live inside the Privacy Policy. -->
   <footer class="foot">
-    <p class="foot-region"><span data-region>United States</span> (English)</p>
+    <p class="foot-region"><span data-region>United States</span> (English)<a href="/es/" lang="es" hreflang="es" data-lang="es">Español</a></p>
     <p class="foot-copy">Copyright © 2026 Mindscriber Inc. All rights reserved.</p>
     <nav class="foot-links" aria-label="Legal">
       <a href="/privacy/">Privacy Policy</a>

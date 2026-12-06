@@ -121,7 +121,7 @@ writeFileSync(
   }),
 );
 
-const urls = ["/", "/blog/", "/privacy/", ...posts.map((p) => `/blog/${p.slug}/`)];
+const urls = ["/", "/es/", "/blog/", "/privacy/", "/terms/", "/terms-of-sale/", "/body-data/", ...posts.map((p) => `/blog/${p.slug}/`)];
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${posts.find((p) => `/blog/${p.slug}/` === u)?.date ?? today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(
