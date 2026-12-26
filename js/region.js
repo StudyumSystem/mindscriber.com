@@ -8,8 +8,9 @@
       try { localStorage.setItem('ms-lang', a.getAttribute('data-lang')); } catch (e) {}
     });
   });
-  var el = document.querySelector('[data-region]');
-  if (!el) return;
+  // The home page has a footer on each of its three pages (6 Dec 2026).
+  var els = document.querySelectorAll('[data-region]');
+  if (!els.length) return;
   var code = '';
   var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
   for (var i = 0; i < langs.length && !code; i++) {
@@ -19,6 +20,6 @@
   if (!code) return;
   try {
     var name = new Intl.DisplayNames([lang], { type: 'region' }).of(code);
-    if (name && name !== code) el.textContent = name;
+    if (name && name !== code) els.forEach(function (el) { el.textContent = name; });
   } catch (e) { /* older browsers keep the default */ }
 })();

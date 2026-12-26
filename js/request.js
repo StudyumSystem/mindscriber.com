@@ -13,9 +13,12 @@
     ? { email: "Introduce un correo de trabajo válido.", fill: "Completa todos los campos.", sending: "Enviando…", fail: `Algo salió mal. Escríbenos a ${TO}.`, subject: "Acceso empresarial: ", labels: ["Nombre completo", "Empresa", "Correo de trabajo", "Cargo"] }
     : { email: "Please enter a valid work email.", fill: "Please fill in all fields.", sending: "Sending…", fail: `Something went wrong. Please email ${TO}.`, subject: "Enterprise access: ", labels: ["Full name", "Company", "Work email", "Role"] };
   const show = (name) => steps.forEach((s) => { s.hidden = s.dataset.step !== name; });
+  // Which button opened it: "Janus" for the Request Janus button (6 Dec 2026), so those requests come with their own subject.
+  let topic = "";
 
   const open = (e) => {
     e?.preventDefault();
+    topic = e?.currentTarget?.dataset?.openRequest || "";
     show("form");
     note.textContent = "";
     if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
@@ -37,7 +40,8 @@
     if (!ENDPOINT) {
       const [l1, l2, l3, l4] = T.labels;
       const body = `${l1}: ${data.name}\n${l2}: ${data.company}\n${l3}: ${data.email}\n${l4}: ${data.role}`;
-      location.href = `mailto:${TO}?subject=${encodeURIComponent(T.subject + data.company)}&body=${encodeURIComponent(body)}`;
+      const subject = (topic ? `${topic} request: ` : T.subject) + data.company;
+      location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       form.reset();
       show("thanks");
       return;
@@ -46,7 +50,7 @@
     try {
       if (ENDPOINT.includes("script.google.com")) {
         // Marta's Google Sheet script (3 Dec): saves a row and emails Igar. Plain text, so the browser sends it without a preflight.
-        await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify({ ...data, page: location.href }) });
+        await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify({ ...data, topic, page: location.href }) });
         form.reset();
         show("thanks");
         return;
