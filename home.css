@@ -220,7 +220,8 @@ h1 .br-m { display: none; }
   .callout {
     left: calc(744 * var(--u) + 6px); top: calc(976 * var(--u) - 8px);
     width: calc(60vw - 114.5 * var(--u) - 22px);
-    font-size: 12px; line-height: 16px;
+    /* Slightly smaller, so the slash stays on the first line (Igar, 26 Dec). */
+    font-size: min(11px, 2.8vw); line-height: 15px;
   }
   .hero::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 62%;

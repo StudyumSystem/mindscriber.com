@@ -3,8 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!-- The three chapters have their own addresses (/scribero/, /myscriber/, /janus/), so every link below is read from the root. -->
-  <base href="/">
   <title>Scriber O · Mindscriber</title>
   <meta name="description" content="Scriber O. The physiological compute layer for enterprise AI. A chest ring worn at the upper sternum. It decodes the individual's state and hands it to AI, live.">
   <link rel="canonical" href="https://mindscriber.com/">
@@ -21,13 +19,12 @@
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "still" : "motion", "deck-html");</script>
+  <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "still" : "motion");</script>
   <link rel="preload" as="image" href="assets/human.png" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css?v=20261206a">
-  <link rel="stylesheet" href="deck.css?v=20261206h">
+  <link rel="stylesheet" href="home.css?v=20261226a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,14 +37,14 @@
   }
   </script>
 </head>
-<body data-page="0" data-theme="dark">
-  <!-- The Mindscriber mark stays small, top left, the same size on all three chapters; the product word carries each chapter (Igar, 6 Dec 2026). -->
+<body>
   <header class="nav">
-    <a class="logo" href="/scribero/" data-go="0">Mindscriber</a>
+    <a class="logo" href="/">Mindscriber</a>
     <nav class="links" aria-label="Products">
-      <a class="link is-active" href="/scribero/" data-go="0" aria-current="page">Scriber O</a>
-      <a class="link" href="/myscriber/" data-go="1">MyScriber</a>
-      <a class="link" href="/janus/" data-go="2">Janus</a>
+      <a class="link is-active" href="/" aria-current="page">Scriber O</a>
+      <!-- Hidden for now (Marta, 3 Dec 2026); they come back with their pages. -->
+      <a class="link" hidden>MyScriber</a>
+      <a class="link" hidden>Privacy Plus</a>
     </nav>
     <a class="x" href="https://x.com/" aria-label="Mindscriber on X" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 10.55 13.45M13.45 10.55 21 3M3 3h5l13 18h-5z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -55,11 +52,7 @@
     <a class="btn" href="#request" data-open-request>Request Access</a>
   </header>
 
-  <!-- One spine, three chapters, the same rhythm on each (Igar, 6 Dec 2026): 1 what is it, 2 what do I build with it, 3 who buys it.
-       Words and look from his build spec of 6 Dec 09:46. Kept as he set them himself at 09:40: marks at the bottom, scroll bar on the right,
-       sideways on the phone too, and the ring above the object. Pictures still to come: the membrane on skin, the glass hand. -->
-  <main class="deck" id="deck">
-  <section class="page page-dark" id="scriber-o" data-theme="dark" aria-label="Scriber O" tabindex="-1">
+  <main>
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="art" aria-hidden="true">
         <img class="anatomy" src="assets/human.png" alt="" width="2502" height="2160" fetchpriority="high" decoding="async">
@@ -68,8 +61,9 @@
           <circle cx="3" cy="2.6" r="2" fill="#fff"/>
           <polyline points="3,2.6 61.5,79.4 77,79.4" fill="none" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"/>
         </svg>
-        <p class="callout"><span class="typed"></span><span class="caret"><i>_</i></span><span class="rest">A CNS-to-context decoder /
-adhesive membrane /
+        <!-- Igar, 26 Dec 2026: "A CNS-to-context decoder / adhesive membrane / state, not signal. 3 lines". -->
+        <p class="callout"><span class="typed"></span><span class="caret"><i>_</i></span><span class="rest">A CNS-to-context decoder&nbsp;/
+adhesive membrane&nbsp;/
 state, not signal</span></p>
       </div>
 
@@ -78,144 +72,25 @@ state, not signal</span></p>
           <p class="eyebrow">Scriber O</p>
           <h1 id="hero-title"><span class="sr-only">The physiological compute layer for enterprise AI.</span><span aria-hidden="true">The physiological<br class="br-m"> compute<br class="br"> layer for<br class="br-m"> <span class="word">enterprise</span><span class="caret word-caret"><i>_</i></span></span></h1>
           <p class="body">A chest ring worn at the upper sternum. It decodes the individual's state and hands it to AI, live.</p>
+          <!-- The slider dots return with the MyScriber and Privacy Plus banners. -->
+          <div class="dots" hidden><i class="on"></i><i></i><i></i></div>
         </div>
         <div class="cta"><a class="btn" href="#request" data-open-request>Request Access</a></div>
       </div>
     </section>
-
-    <section class="chapter" aria-labelledby="input-title">
-      <h2 class="c-title" id="input-title">The input AI has never had.</h2>
-      <p class="c-sub">You translate your own state into words before every prompt. Tired. Wound up. Cannot focus. Scriber O removes the translation.</p>
-    </section>
-
-    <section class="chapter" aria-labelledby="statement-title">
-      <h2 class="c-title" id="statement-title">State, not signal.</h2>
-      <p class="c-sub">The raw signal never leaves the device. What leaves is your state.</p>
-    </section>
-
-    <section class="chapter" id="object" aria-labelledby="object-title">
-      <img class="c-device" src="assets/scriber-o.png" alt="Scriber O" width="372" height="352" loading="lazy" decoding="async">
-      <h2 class="c-title" id="object-title">A ring of compute at the upper sternum.</h2>
-      <p class="c-sub">A physiological processing unit decodes inside each cardiac cycle, against your own baseline. Bluetooth always, with a wired data option.</p>
-    </section>
-
-    <section class="chapter" aria-label="How it works">
-      <div class="cols">
-        <p class="col"><strong>Read</strong>The central nervous system, inside each cardiac cycle.</p>
-        <p class="col"><strong>Decode</strong>On the device, against your own baseline.</p>
-        <p class="col"><strong>Hand off</strong>Your live state, as machine&#8209;readable context.</p>
-      </div>
-    </section>
-
-    <section class="chapter" aria-labelledby="close-1-title">
-      <h2 class="c-title" id="close-1-title">Request access.</h2>
-      <div class="c-cta"><a class="btn" href="#request" data-open-request>Request Access</a></div>
-    </section>
-
-    <p class="footnote">In an internal study of 260+ participants, AI given the state reached usable output with 50.6% fewer tokens.</p>
-
-    <!-- Footer on Apple's model, on black (Igar, 5 Dec 2026): copyright, then the legal links. Cookies live inside the Privacy Policy. -->
-    <footer class="foot">
-      <p class="foot-region"><span data-region>United States</span> (English)<a href="/es/" lang="es" hreflang="es" data-lang="es">Español</a></p>
-      <p class="foot-copy">Copyright © 2026 Mindscriber Inc. All rights reserved.</p>
-      <nav class="foot-links" aria-label="Legal">
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Use</a>
-        <a href="/terms-of-sale/">Terms of Sale</a>
-        <a href="/body-data/">Body Data Notice</a>
-      </nav>
-    </footer>
-  </section>
-
-  <!-- Chapter 2, MyScriber: what do I build with it. Privacy Plus is a block inside it, because privacy belongs to the architecture. -->
-  <section class="page page-dark" id="myscriber" data-theme="dark" aria-label="MyScriber" tabindex="-1">
-    <section class="hero hero-plain" aria-labelledby="myscriber-title">
-      <!-- Type only, no photograph and no code (Igar, 6 Dec 09:54: "Do not ship placeholder SDK code... A fake snippet is worse than no snippet"). The code block comes back only with the SDK's real lines. -->
-      <div class="copy">
-        <div class="text">
-          <p class="label">MyScriber</p>
-          <h2 class="headline" id="myscriber-title">A playground for adaptive AI systems.</h2>
-          <p class="body">The framework and SDK for enterprises and builders. Powered by Scriber O.</p>
-        </div>
-      </div>
-    </section>
-    <section class="chapter" aria-labelledby="get-title">
-      <h3 class="c-title" id="get-title">State as context.</h3>
-      <p class="c-sub">It arrives in your stack the way any other context does. Prompt it. Condition on it. Log it.</p>
-    </section>
-    <section class="chapter" aria-label="Who it is for">
-      <p class="c-lines">Product teams shipping AI.<br>Enterprise platforms.</p>
-    </section>
-    <section class="chapter" id="privacy-plus" aria-labelledby="privacy-title">
-      <p class="c-label">Privacy Plus</p>
-      <h3 class="c-title" id="privacy-title">Data protection built into the architecture.</h3>
-      <p class="c-sub">On device by default. Zero knowledge by design. The individual sees the state first, and never for individual performance management.</p>
-    </section>
-    <section class="chapter" aria-labelledby="close-2-title">
-      <h3 class="c-title" id="close-2-title">Request access.</h3>
-      <div class="c-cta"><a class="btn" href="#request" data-open-request>Request Access</a></div>
-    </section>
-    <footer class="foot">
-      <p class="foot-region"><span data-region>United States</span> (English)<a href="/es/" lang="es" hreflang="es" data-lang="es">Español</a></p>
-      <p class="foot-copy">Copyright © 2026 Mindscriber Inc. All rights reserved.</p>
-      <nav class="foot-links" aria-label="Legal">
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Use</a>
-        <a href="/terms-of-sale/">Terms of Sale</a>
-        <a href="/body-data/">Body Data Notice</a>
-      </nav>
-    </footer>
-  </section>
-
-  <!-- Chapter 3, Janus: who buys it. No picture at all, type on black, and that is the point. -->
-  <section class="page page-dark" id="janus" data-theme="dark" aria-label="Janus" tabindex="-1">
-    <section class="hero hero-plain" aria-labelledby="janus-title">
-      <div class="copy">
-        <div class="text">
-          <p class="label">Janus</p>
-          <h2 class="headline" id="janus-title">The physiological layer for a team.</h2>
-          <p class="body">Scriber O in blocks, for organizations that run AI all day.</p>
-        </div>
-      </div>
-    </section>
-    <section class="chapter" aria-labelledby="changes-title">
-      <h3 class="c-title" id="changes-title">What changes.</h3>
-      <p class="c-sub">AI behavior responds to the state of the individual in front of it.</p>
-    </section>
-    <section class="chapter" aria-labelledby="for-3-title">
-      <h3 class="c-title" id="for-3-title">Who it is for.</h3>
-      <p class="c-sub">Teams running heavy AI usage.</p>
-    </section>
-    <section class="chapter" aria-labelledby="governance-title">
-      <h3 class="c-title" id="governance-title">Governance.</h3>
-      <p class="c-sub">The individual sees the state first. Never individual performance management.</p>
-    </section>
-    <section class="chapter" aria-labelledby="close-3-title">
-      <h3 class="c-title" id="close-3-title">Request Janus.</h3>
-      <div class="c-cta"><a class="btn" href="#request" data-open-request="Janus">Request Janus</a></div>
-    </section>
-    <footer class="foot">
-      <p class="foot-region"><span data-region>United States</span> (English)<a href="/es/" lang="es" hreflang="es" data-lang="es">Español</a></p>
-      <p class="foot-copy">Copyright © 2026 Mindscriber Inc. All rights reserved.</p>
-      <nav class="foot-links" aria-label="Legal">
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Use</a>
-        <a href="/terms-of-sale/">Terms of Sale</a>
-        <a href="/body-data/">Body Data Notice</a>
-      </nav>
-    </footer>
-  </section>
   </main>
 
-  <!-- Where you are (Igar, 6 Dec 10:00): two plain scroll bars along the very edges, full length.
-       Bottom edge, full width: which chapter (left and right). Right edge, full height: how far down this chapter. -->
-  <nav class="marks" aria-label="Chapters">
-    <button type="button" data-go="0" aria-label="Scriber O" aria-current="true"></button>
-    <button type="button" data-go="1" aria-label="MyScriber"></button>
-    <button type="button" data-go="2" aria-label="Janus"></button>
-    <i class="xthumb" aria-hidden="true"></i>
-  </nav>
-  <div class="hbar" aria-hidden="true"><i></i></div>
+  <!-- Footer on Apple's model, on black (Igar, 5 Dec 2026): copyright, then the legal links. Cookies live inside the Privacy Policy. -->
+  <footer class="foot">
+    <p class="foot-region"><span data-region>United States</span> (English)<a href="/es/" lang="es" hreflang="es" data-lang="es">Español</a></p>
+    <p class="foot-copy">Copyright © 2026 Mindscriber Inc. All rights reserved.</p>
+    <nav class="foot-links" aria-label="Legal">
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+      <a href="/terms-of-sale/">Terms of Sale</a>
+      <a href="/body-data/">Body Data Notice</a>
+    </nav>
+  </footer>
 
   <!-- Request Access window (Marta's two screens: the form, then thank you). Text waits for Marta's yes. -->
   <dialog class="modal" id="request" aria-labelledby="request-title">
@@ -243,9 +118,8 @@ state, not signal</span></p>
     </div>
   </dialog>
 
-  <script src="js/deck.js?v=20261206g" defer></script>
-  <script src="js/home.js?v=20261206g" defer></script>
-  <script src="js/request.js?v=20261206f" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/request.js" defer></script>
   <script src="/js/region.js" defer></script>
 </body>
 </html>
